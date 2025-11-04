@@ -1,0 +1,67 @@
+<div class="dashboard-wrapper">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>MindGuard</h2>
+    <a>Dashboard</a>
+    <a>Users</a>
+    <a>Audio Analytics</a>
+    <a>Feedback</a>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="dashboard-main">
+
+    <!-- Header -->
+    <header class="dashboard-header">
+      <h1>Admin Dashboard</h1>
+      <div class="header-right">
+        <span class="username">Welcome, {{ username }}</span>
+        <span class="date">{{ today | date:'mediumDate' }}</span>
+      </div>
+    </header>
+
+    <!-- KPI Cards -->
+    <div class="cards-grid">
+      <div class="card card-green">
+        <h3>Total Users</h3>
+        <p class="card-number">{{ totalUsers }}</p>
+        <small>Active Users</small>
+      </div>
+      <div class="card card-blue">
+        <h3>Total Audio Plays</h3>
+        <p class="card-number">{{ totalPlays }}</p>
+        <small>Last 30 Days</small>
+      </div>
+      <div class="card card-orange">
+        <h3>Feedbacks</h3>
+        <p class="card-number">{{ totalFeedbacks }}</p>
+        <small>New Feedbacks</small>
+      </div>
+      <div class="card card-red">
+        <h3>System Status</h3>
+        <p class="card-number">OK</p>
+        <small>All Systems Operational</small>
+      </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="charts-grid">
+      <div class="chart-card"><h4>Audio Plays Trend</h4><canvas id="audioChart"></canvas></div>
+      <div class="chart-card"><h4>Feedback Distribution</h4><canvas id="feedbackChart"></canvas></div>
+      <div class="chart-card"><h4>User Growth</h4><canvas id="userChart"></canvas></div>
+      <div class="chart-card"><h4>Top Moods</h4><canvas id="moodChart"></canvas></div>
+    </div>
+
+    <!-- Manage Logs button -->
+    <div class="admin-actions">
+      <button class="manage-logs-btn" (click)="goToLogs()">Manage Logs</button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+      MindGuard Admin Dashboard – 2025
+    </footer>
+
+  </main>
+</div>

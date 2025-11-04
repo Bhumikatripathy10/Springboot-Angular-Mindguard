@@ -1,0 +1,43 @@
+<div class="full-background">
+<h2 class="page-title">🎧 Audio Therapy</h2>
+
+<div class="audio-container" *ngIf="tracks.length; else noTracks">
+  <div *ngFor="let track of tracks" class="track-card">
+    
+    <!-- Track Header -->
+    <div class="track-header" (click)="playTrack(track)">
+      <div class="track-info">
+        <h3>{{ track.title }}</h3>
+        <p class="category">{{ track.category?.name || 'General' }}</p>
+      </div>
+      <button class="fav-btn" (click)="toggleFavorite(track); $event.stopPropagation()">
+        {{ track.favorite ? '★' : '☆' }}
+      </button>
+    </div>
+
+    <!-- Track Description -->
+    <p class="desc">{{ track.description || 'No description available.' }}</p>
+
+    <!-- Audio Player -->
+    <audio *ngIf="selectedTrack === track" [src]="track.url" controls class="audio-player"></audio>
+
+    <!-- Feedback Section -->
+    <div *ngIf="selectedTrack === track" class="feedback-section">
+      <div class="rating-section">
+        <span *ngFor="let i of [1,2,3,4,5]">
+          <button (click)="rate(track,i)" [class.active]="i <= selectedRating">★</button>
+        </span>
+        <span class="avg-rating">Avg: {{ avgRating | number:'1.1-1' }}</span>
+      </div>
+
+      <textarea [(ngModel)]="comment" placeholder="Write your feedback..." class="comment-box"></textarea>
+      <button (click)="submitFeedback(track)" class="submit-btn">Submit Feedback</button>
+    </div>
+  </div>
+</div>
+
+<!-- Empty State -->
+<ng-template #noTracks>
+  <p class="empty">No audio tracks available yet.</p>
+</ng-template>
+</div>

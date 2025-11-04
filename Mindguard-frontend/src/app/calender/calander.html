@@ -1,0 +1,81 @@
+<div class="full-background">
+<div class="container">
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">🧠</div>
+    <h1>Mental Health Calendar</h1>
+    <p>Track your mood, reflect on your day, and monitor your mental wellness journey</p>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Left Column: Mood Calendar & Colors -->
+    <div class="left-column">
+      <div class="mood-colors">
+        <span *ngFor="let m of moods" class="mood-color">
+          <span class="color-dot" [style.backgroundColor]="moodColors[m.value]"></span>
+          {{m.label}}
+        </span>
+      </div>
+      <input type="date" [(ngModel)]="selectedDate" 
+             (change)="selectDate($event.target.value)" 
+             [min]="todayString" [max]="todayString" class="calendar-input"/>
+    </div>
+
+    <!-- Right Column: Mood Tracker -->
+    <div class="right-column">
+      <h2>Today</h2>
+      <p>How are you feeling?</p>
+
+      <!-- Mood Buttons -->
+      <div class="mood-buttons">
+        <button *ngFor="let m of moods" 
+                (click)="selectMood(m.value)" 
+                [class.selected]="mood === m.value"
+                [style.borderColor]="moodColors[m.value]">
+          {{m.label}}
+        </button>
+      </div>
+
+      <!-- Activities -->
+      <div class="activities">
+        <h3>Activities</h3>
+        <button *ngFor="let act of activityOptions" 
+                (click)="toggleActivity(act)" 
+                [class.selected]="activities.includes(act)">
+          {{act}}
+        </button>
+      </div>
+
+      <!-- Notes -->
+      <div class="notes">
+        <h3>Notes</h3>
+        <textarea [(ngModel)]="note" placeholder="How was your day?"></textarea>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions">
+        <button (click)="saveEntry()" [disabled]="!mood">Save Entry</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Entries -->
+  <div class="history" *ngIf="sortedEntries.length">
+    <h3>Recent Entries</h3>
+    <div class="entry" *ngFor="let entry of recentEntries">
+      <div class="entry-header">
+        <span>{{entry.mood | titlecase}}</span>
+        <span>{{entry.date}}</span>
+        <button (click)="deleteEntry(entry.date)">Delete</button>
+      </div>
+      <div *ngIf="entry.activities.length">
+        Activities: {{entry.activities.join(', ')}}
+      </div>
+      <div *ngIf="entry.note">
+        Note: {{entry.note}}
+      </div>
+    </div>
+  </div>
+</div>
+
